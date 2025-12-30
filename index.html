@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lfi3a Language | لغة اللفيعة</title>
+    <style>
+        :root { --primary: #22c55e; --bg: #0f172a; --panel: #1e293b; --text: #f8fafc; }
+        body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', sans-serif; margin: 0; padding: 15px; }
+        .container { max-width: 800px; margin: auto; }
+        
+        /* Header */
+        header { text-align: center; border-bottom: 2px solid var(--primary); padding: 10px; margin-bottom: 20px; }
+        .creator-info { font-size: 0.9em; color: var(--primary); }
+
+        /* منطقة الإعلان (تظهر للمستخدم) */
+        #ad-display { 
+            background: linear-gradient(45deg, #1e293b, #0f172a);
+            border: 2px dashed var(--primary);
+            padding: 15px; border-radius: 12px; margin-bottom: 20px;
+            display: none; /* مخفي حتى يضيفه الادمن */
+            text-align: center;
+        }
+        #ad-display img { max-width: 100%; border-radius: 8px; margin-bottom: 10px; height: 150px; object-fit: cover; }
+
+        /* المحرر */
+        #editor { width: 100%; height: 180px; background: #000; color: #38bdf8; border-radius: 10px; padding: 12px; font-family: monospace; box-sizing: border-box; }
+        .btns { margin-top: 10px; display: flex; gap: 10px; }
+        button { background: var(--primary); border: none; padding: 10px 20px; cursor: pointer; font-weight: bold; border-radius: 6px; }
+        #output { background: #000; color: #00ff00; padding: 15px; border-radius: 8px; margin-top: 10px; min-height: 40px; }
+
+        /* روابط التواصل */
+        .social-links { margin-top: 30px; text-align: center; padding: 15px; background: #111; border-radius: 10px; }
+        .social-links a { color: var(--primary); text-decoration: none; margin: 0 10px; font-weight: bold; }
+
+        /* لوحة التحكم (Admin) */
+        #admin-panel { display: none; background: #1e293b; padding: 20px; border-radius: 15px; margin-top: 20px; border: 2px solid var(--primary); }
+        .admin-input { width: 100%; padding: 10px; margin: 5px 0; border-radius: 5px; border: 1px solid #444; background: #0f172a; color: white; }
+        
+        .secret-btn { position: fixed; bottom: 10px; left: 10px; opacity: 0.2; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+<div id="main-ui" class="container">
+    <header>
+        <h1>🐍 لغة اللفيعة (Lfi3a)</h1>
+        <div class="creator-info">المبتكر: مسلم مناصف</div>
+    </header>
+
+    <div id="ad-display">
+        <img id="ad-img-view" src="" alt="اعلان">
+        <h3 id="ad-title-view"></h3>
+        <p id="ad-desc-view"></p>
+        <p style="font-size: 0.8em; color: #aaa;">لطلب إعلانك، تواصل مع المبتكر بالأسفل</p>
+    </div>
+
+    <textarea id="editor" placeholder="كتب كود اللفيعة هنا...">kteb("مرحباً بكم في اللفيعة!");</textarea>
+    <div class="btns">
+        <button onclick="runLfi3a()">طليق الكود (Run)</button>
+        <button onclick="document.getElementById('editor').value=''" style="background:#555; color:white;">مسح</button>
+    </div>
+    <div id="output">النتيجة غتظهر هنا...</div>
+
+    <div class="social-links">
+        <p>تواصل مع المنتج لأخذ إعلان:</p>
+        <a href="https://instagram.com/d09_l7" target="_blank">Instagram: d09_l7</a> | 
+        <a href="https://t.me/d09_l7" target="_blank">Telegram: d09_l7</a>
+    </div>
+</div>
+
+<div id="admin-panel" class="container">
+    <h2>مدير الإعلانات 📢</h2>
+    <input type="text" id="ad-img-url" class="admin-input" placeholder="رابط صورة الإعلان (URL)">
+    <input type="text" id="ad-title" class="admin-input" placeholder="اسم الإعلان">
+    <textarea id="ad-desc" class="admin-input" placeholder="وصف الإعلان"></textarea>
+    <button onclick="saveAd()">نشر الإعلان</button>
+    <button onclick="hideAdmin()" style="background: red; color: white;">خروج</button>
+</div>
+
+<div class="secret-btn" onclick="openAdmin()">⚙️</div>
+
+<script>
+    // تشغيل اللغة
+    function runLfi3a() {
+        let code = document.getElementById('editor').value;
+        const out = document.getElementById('output');
+        out.innerText = "";
+        try {
+            let compiled = code
+                .replace(/kteb\((.*?)\);?/g, 'output.innerText += $1 + "\\n";')
+                .replace(/dir\s/g, 'let ')
+                .replace(/sed/g, '}');
+            new Function('output', compiled)(out);
+        } catch (e) { out.innerText = "Error: " + e.message; }
+    }
+
+    // نظام الإدارة
+    function openAdmin() {
+        let pass = prompt("دخل ساروت الآدمن:");
+        if(pass === "lfi3a2025") {
+            document.getElementById('admin-panel').style.display = "block";
+            document.getElementById('main-ui').style.display = "none";
+        }
+    }
+
+    function hideAdmin() {
+        document.getElementById('admin-panel').style.display = "none";
+        document.getElementById('main-ui').style.display = "block";
+    }
+
+    function saveAd() {
+        const img = document.getElementById('ad-img-url').value;
+        const title = document.getElementById('ad-title').value;
+        const desc = document.getElementById('ad-desc').value;
+
+        if(img && title) {
+            // تحديث الواجهة
+            document.getElementById('ad-img-view').src = img;
+            document.getElementById('ad-title-view').innerText = title;
+            document.getElementById('ad-desc-view').innerText = desc;
+            document.getElementById('ad-display').style.display = "block";
+            
+            // حفظ في المتصفح
+            localStorage.setItem('lfi3a_ad', JSON.stringify({img, title, desc}));
+            alert("تم نشر الإعلان بنجاح!");
+            hideAdmin();
+        } else {
+            alert("عمر البيانات كاملة!");
+        }
+    }
+
+    // تحميل الإعلان عند فتح الصفحة
+    window.onload = function() {
+        const savedAd = localStorage.getItem('lfi3a_ad');
+        if(savedAd) {
+            const data = JSON.parse(savedAd);
+            document.getElementById('ad-img-view').src = data.img;
+            document.getElementById('ad-title-view').innerText = data.title;
+            document.getElementById('ad-desc-view').innerText = data.desc;
+            document.getElementById('ad-display').style.display = "block";
+        }
+    }
+</script>
+
+</body>
+</html>
